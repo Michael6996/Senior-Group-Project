@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+<meta charset="UTF-8">
+<title>Internova</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='InternovaCSS.css') }}">
+<!--add border around whole page-->
+<!--Add search bar-->
+
+</head>
+
+<body>
+<header class="topbar">
+
+    <a href="{{ url_for('dashboard') }}">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Internova">
+    </a>
+
+    <input type="search" class="search-bar"
+           placeholder="Search internships...">
+
+    <nav class="nav-links">
+    <span>Welcome, {{ username }}</span>
+    <a href="#">Alerts</a>
+    <a href="#">Settings</a>
+
+    <form action="{{ url_for('logout') }}" method="POST">
+        <button type="submit" class="logout-button">Logout</button>
+    </form>
+</nav>
+
+</header>
+
+<hr>
+
+
+<main class="dashboard">  <!--holds main content of the webpage-->
+
+    <!-- LEFT: Application Tracker -->
+    <aside class="left-column">
+        <div class="application-stats"> <!-- groups all 3 boxes together-->
+
+            <div class="stat-card"><!-- creates individual boxes for each-->
+                <h2 class="stat-number">0</h2><!--number will eventually update, placed 0 for placeholder-->
+                <h3>Applied</h3>
+            </div>
+
+            <div class="stat-card">
+                <h2 class="stat-number">0</h2>
+                <h3>Interview</h3>
+            </div>
+
+            <div class="stat-card">
+                <h2 class="stat-number">0</h2>
+                <h3>Offers</h3>
+            </div>
+
+        </div>
+    </aside><!--holds supporting stats-->
+
+    <!-- MIDDLE: Internships -->
+    <section class="middle-column">
+        <div class="tabs">
+    <h2 class="browse" onclick="showBrowse()" style="cursor: pointer;">
+        Browse
+    </h2>
+
+    <h2 class="myapplications" onclick="showApplications()" style="cursor: pointer;">
+        My Applications
+    </h2>
+</div>
+		
+		<!-- Internship cards go here -->
+		
+		<article class="internship-card" id="browse-internships">
+
+    <div class="card-top">
+        <div>
+            <h3>Software Engineering Intern</h3>
+            <p class="company">Example Company</p>
+        </div>
+
+        <span class="internship-tag">Summer 2027</span><!-- holds small piece of text -->
+    </div>
+
+    <p class="internship-details">Remote | Paid Internship</p>
+
+    <p class="internship-description">Work alongside a development team to build software, test applications, and gain hands-on experience.</p>
+
+    <div class="card-buttons">
+<button type="button" class="save-button"
+        onclick="saveInternship('Example Company', 'Software Engineering Intern')">
+    Save Internship
+</button>
+        <a href="#" class="view-button">View Posting</a><!-- link to another page -->
+    </div>
+
+</article>
+
+		<div id="saved-internships" style="display: none;"></div>
+
+    </section><!--groups related stuff-->
+
+    <!-- RIGHT: Deadlines and Calendar -->
+    <aside class="right-column">
+        <h2 class="deadlines">Upcoming Deadlines</h2>
+
+        <!-- Calendar will go here -->
+
+<div class="deadline-list"><!--container holding the deadlines-->
+
+    <div class="deadline-card"><!--class for each individual deadline box-->
+        <h3>Dec 15</h3>
+        <p>Software Engineering Intern</p>
+        <span>Example Company</span>
+    </div>
+
+    <div class="deadline-card">
+        <h3>Jan 5</h3>
+        <p>Cybersecurity Intern</p>
+        <span>Example Company</span>
+    </div>
+
+</div>
+
+<div class="calendar">
+
+    <h3>December 2026</h3>
+
+    <div class="calendar-grid">
+
+        <!-- Days of week -->
+        <span class="weekday">Sun</span>
+        <span class="weekday">Mon</span>
+        <span class="weekday">Tue</span>
+        <span class="weekday">Wed</span>
+        <span class="weekday">Thu</span>
+        <span class="weekday">Fri</span>
+        <span class="weekday">Sat</span>
+
+        <!-- Blank spaces bfr December 1 to keep the dates aligned-->
+        <span></span>
+        <span></span>
+
+        <!-- Calendar dates -->
+        <span>1</span>
+        <span>2</span>
+        <span>3</span><!--container used to hold text/inline content-->
+        <span>4</span><!--using span for this b/c helps easily style every date using CSS-->
+        <span>5</span>
+        <span>6</span>
+        <span>7</span>
+        <span>8</span>
+        <span>9</span>
+        <span>10</span>
+        <span>11</span>
+        <span>12</span>
+        <span>13</span>
+        <span>14</span>
+        <span class="deadline-date">15</span><!--gave this one a special class as it is the example deadline we chose-->
+        <span>16</span>
+        <span>17</span>
+        <span>18</span>
+        <span>19</span>
+        <span>20</span>
+        <span>21</span>
+        <span>22</span>
+        <span>23</span>
+        <span>24</span>
+        <span>25</span>
+        <span>26</span>
+        <span>27</span>
+        <span>28</span>
+        <span>29</span>
+        <span>30</span>
+        <span>31</span>
+
+    </div>
+
+    <p class="calendar-note">
+        <span class="calendar-dot"></span>Internship Deadline</p>
+
+</div>
+    </aside><!--holds supporting deadlines-->
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

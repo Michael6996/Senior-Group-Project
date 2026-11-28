@@ -125,7 +125,7 @@ def dashboard():
         return redirect(url_for("login"))
 
     return render_template(
-        "index.html",
+        "dashboard.html",
         username=session["username"]
     )
 
@@ -219,6 +219,50 @@ def add_internship():
         "message": "Internship added successfully",
         "id": internship_id
     }), 201
+
+
+# Update an internship's status
+@app.route("/api/internships/<int:internship_id>", methods=["PATCH"])
+def update_internship(internship_id):
+    if "user_id" not in session:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid JSON data"}), 400
+
+    status = data.get("status")
+
+    valid_statuses = [
+        "Interested", "Applied", "Interview",
+        "Offer", "Rejected"
+    ]
+
+    if status not in valid_statuses:
+        return jsonify({"error": "Invalid status"}), 400
+
+    connection = get_db_connection()
+
+    cursor = connection.execute(
+        """
+        UPDATE internships
+        SET status = ?
+        WHERE id = ? AND user_id = ?
+        """,
+        (status, internship_id, session["user_id"])
+    )
+
+    if cursor.rowcount == 0:
+        connection.close()
+        return jsonify({"error": "Internship not found"}), 404
+
+    connection.commit()
+    connection.close()
+
+    return jsonify({
+        "message": "Internship updated successfully"
+    })
 
 
 # Start Flask
