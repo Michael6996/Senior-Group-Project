@@ -1,48 +1,178 @@
 
-from flask import Flask, render_template, jsonify, request
+import os
+import re
+import sqlite3
+import secrets
+
+from flask import (
+    Flask, render_template, jsonify, request,
+    redirect, url_for, session
+)
+from werkzeug.security import generate_password_hash, check_password_hash
 from database import get_db_connection
 
 app = Flask(__name__)
 
-#basic homepage urlpath. For now just displays whatever is in temapltes > index.html (nothing currently)
+# session configuration
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+
+# password validation
+def valid_password(password):
+    if len(password) < 8:
+        return "Password must be at least 8 characters long."
+
+    if not re.search(r"\d", password):
+        return "Password must contain at least one digit."
+
+    if not re.search(r"[a-z]", password):
+        return "Password must contain a lowercase letter."
+
+    if not re.search(r"[A-Z]", password):
+        return "Password must contain an uppercase letter."
+
+    if not re.search(r"[!@#$%^&*()\-_=+\[\]{};:,.<>/?]", password):
+        return "Password must contain a symbol."
+
+    return None
+
+
+# homepage
 @app.route("/")
 def home():
-    return render_template("index.html")
+    if "user_id" in session:
+        return redirect(url_for("dashboard"))
 
-#display the login page
-@app.route("/login", methods=["GET"])
-def login_page():
-    return render_template("login.html")
+    return redirect(url_for("login"))
 
-#get route
+
+# signup
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    message = ""
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        if not username or len(username) > 50:
+            message = "Enter a valid username."
+        else:
+            message = valid_password(password)
+
+        if not message:
+            connection = get_db_connection()
+
+            try:
+                connection.execute(
+                    """
+                    INSERT INTO users (username, password_hash)
+                    VALUES (?, ?)
+                    """,
+                    (username, generate_password_hash(password))
+                )
+
+                connection.commit()
+
+            except sqlite3.IntegrityError:
+                message = "Username already exists."
+
+            finally:
+                connection.close()
+
+            if not message:
+                return redirect(url_for("login"))
+
+    return render_template("signup.html", message=message)
+
+
+# login
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    message = ""
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        connection = get_db_connection()
+
+        user = connection.execute(
+            "SELECT * FROM users WHERE username = ?",
+            (username,)
+        ).fetchone()
+
+        connection.close()
+
+        if user and check_password_hash(user["password_hash"], password):
+            session.clear()
+            session["user_id"] = user["id"]
+            session["username"] = user["username"]
+
+            return redirect(url_for("dashboard"))
+
+        message = "Invalid username or password."
+
+    return render_template("login.html", message=message)
+
+
+# dashboard
+@app.route("/dashboard")
+def dashboard():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    return render_template(
+        "index.html",
+        username=session["username"]
+    )
+
+
+# logout
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
+
+
+# get current user
 @app.route("/api/users", methods=["GET"])
 def get_users():
-    connection = get_db_connection()
+    if "user_id" not in session:
+        return jsonify({"error": "Unauthorized"}), 401
 
-    user_count = connection.execute(
-        "SELECT COUNT(*) FROM users"
-    ).fetchone()[0]
+    return jsonify({
+        "id": session["user_id"],
+        "username": session["username"]
+    })
 
-    connection.close()
 
-    return f"Internship Tracker backend is running! Users in database: {user_count}"
-
-#below code will be used to get internships from the database and return them as JSON at the /api/internships url path.
+# get internships for the logged-in user
 @app.route("/api/internships", methods=["GET"])
 def get_internships():
+    if "user_id" not in session:
+        return jsonify({"error": "Unauthorized"}), 401
+
     connection = get_db_connection()
 
     internships = connection.execute(
-        "SELECT * FROM internships"
+        "SELECT * FROM internships WHERE user_id = ?",
+        (session["user_id"],)
     ).fetchall()
 
     connection.close()
 
     return jsonify([dict(internship) for internship in internships])
 
-#below code will be used to add internships to the database via a POST request to the /api/internships url path.
+
+# add an internship
 @app.route("/api/internships", methods=["POST"])
 def add_internship():
+    if "user_id" not in session:
+        return jsonify({"error": "Unauthorized"}), 401
+
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
@@ -58,30 +188,27 @@ def add_internship():
     if not isinstance(position, str) or not position.strip():
         return jsonify({"error": "Position is required"}), 400
 
-    valid_statuses = ["Interested", "Applied", "Interview", "Offer", "Rejected"]
+    valid_statuses = [
+        "Interested", "Applied", "Interview",
+        "Offer", "Rejected"
+    ]
 
     if status not in valid_statuses:
         return jsonify({"error": "Invalid status"}), 400
 
     connection = get_db_connection()
 
-    #temporary test user until we implement login stuff
-    user_id = 1
-
-    user = connection.execute(
-        "SELECT id FROM users WHERE id = ?", (user_id,)
-    ).fetchone()
-
-    if user is None:
-        connection.close()
-        return jsonify({"error": "Test user does not exist yet"}), 400
-
     cursor = connection.execute(
         """
         INSERT INTO internships (user_id, company, position, status)
         VALUES (?, ?, ?, ?)
         """,
-        (user_id, company.strip(), position.strip(), status)
+        (
+            session["user_id"],
+            company.strip(),
+            position.strip(),
+            status
+        )
     )
 
     connection.commit()
@@ -94,6 +221,6 @@ def add_internship():
     }), 201
 
 
-#start flask 
+# Start Flask
 if __name__ == "__main__":
     app.run(debug=True)
