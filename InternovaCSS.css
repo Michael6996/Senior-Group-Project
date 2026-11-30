@@ -315,3 +315,30 @@ body {
     border-radius: 50%;
     margin-right: 5px;
 }
+
+/*style for calendar arrows*/
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.calendar-header button {
+    background-color: #38265A;
+    color: #FFF5DB;
+    border: 1px solid #70429B;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;/*changes cursor to pointer finger when hover over an arrow*/
+}
+
+.calendar-header button:hover {/*changes backround to lighter purple when hover over buton*/
+    background-color: #A855F7;
+}
