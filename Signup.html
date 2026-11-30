@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+<meta charset="UTF-8">
+<title>Sign Up - Internova</title>
+<link rel="stylesheet" href="InternovaCSS.css">
+</head>
+<body class="login-page"> <!--gives entire login page its own CSS-->
+
+    <main class="login-container">
+
+        <img src="logo.png" class="login-logo" alt="Internova Logo">
+
+        <h1>Create Your Account</h1>
+        <p class="login-subtitle">
+		Your next adventure starts here!
+		</p>
+
+        <form class="login-form" method="POST"> <!--creates login form-->
+
+            <label for="username">Username</label>
+            <input type="text" id="username"
+                   name="username"
+                   placeholder="Enter your username" required> <!--required makes it needing to be filled out before submitting-->
+
+            <label for="password">Password</label>
+            <div class="password-field">
+			
+				<input type="password" id="password"
+						name="password" 
+						placeholder="Enter your password" required> <!--kept name="password" so match backend-->
+					
+				<button type="button" class="password-toggle"> <!--prevents show button from submitting form again-->
+					Show
+				</button>
+			</div>
+					
+				   <p class="password-hint">
+				   Password must have at least 8 characters, 
+				   an uppercase letter, a lowercase letter, 
+				   a number, and a special character.
+				   </p>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p class="signup-text">
+		Already have an account?
+		<a href="Login.html">Login</a>
+		</p>
+	</main>
+
+    <script src="password.js"></script>
+
+</body>
+</html>

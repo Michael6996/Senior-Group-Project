@@ -7,5 +7,47 @@
 <title>Login</title>
 <link rel="stylesheet" href="InternovaCSS.css">
 </head>
-<body>
+<body class="login-page"> <!--gives entire login page its own CSS-->
+
+    <main class="login-container">
+
+        <img src="logo.png" class="login-logo" alt="Internova Logo">
+
+        <h1>Welcome Back!</h1>
+        <p class="login-subtitle">
+            Continue your journey among the stars.
+        </p>
+
+        <form class="login-form" method="POST"> <!--creates login form-->
+
+            <label for="username">Username</label>
+            <input type="text" id="username"
+                   name="username"
+                   placeholder="Enter your username" required> <!--required makes it needing to be filled out before submitting-->
+
+            <label for="password">Password</label>
+            <div class="password-field">
+				<input type="password" id="password"
+					name="password"
+					placeholder="Enter your password" required>
+
+				<button type="button" class="password-toggle">
+					Show
+				</button>
+			</div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="signup-text">
+            Don't have an account?
+            <a href="Signup.html">Sign Up</a>
+        </p>
+
+   </main>
+
+    <script src="password.js"></script>
+
 </body>
+</html>
