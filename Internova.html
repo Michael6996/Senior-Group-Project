@@ -62,6 +62,50 @@
             <h2 class="browse">Browse</h2>
             <h2 class="myapplications">My Applications</h2>
         </div>
+		<div id="browse-internships">
+		
+		<!--Added an add internhip form-->
+		
+		<details class="add-internship"> <!--details and summary work together to create section that opens/closes-->
+
+    <summary>+ Add an Internship</summary>
+
+    <form class="add-internship-form">
+
+        <label for="company">Company Name</label>
+        <input type="text" id="company" name="company"
+               placeholder="Enter company name" required>
+
+        <label for="position">Position</label>
+        <input type="text" id="position" name="position"
+               placeholder="Enter internship title" required>
+
+        <label for="job-url">Job Posting Link</label>
+        <input type="url" id="job-url" name="job_url"
+               placeholder="https://..."> <!--field is intended for a web address-->
+			   
+		<label for="deadline">Application Deadline</label>
+		<input type="date" id="deadline" name="deadline">
+
+        <label for="status">Application Status</label>
+        <select id="status" name="status"> <!--dropdown menu-->
+            <option value="Interested">Interested</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+		
+		<label for="notes">Notes</label>
+		<textarea id="notes" name="notes"
+          rows="4"
+          placeholder="Add any notes or reminders..."></textarea> <!--larger box users can type multiple lines unlike input-->
+
+        <button type="button">Save Internship</button>
+
+    </form>
+
+</details>
 		
 		<!-- Internship cards go here -->
 		
@@ -87,7 +131,44 @@
     </div>
 
 </article>
-		
+
+<!--2nd Internship Card-->
+<article class="internship-card">
+
+    <div class="card-top">
+        <div>
+            <h3>Cybersecurity Intern</h3>
+            <p class="company">Sample Company</p>
+        </div>
+
+        <span class="internship-tag">Summer 2027</span>
+    </div>
+
+    <p class="internship-details">
+        Hybrid | Paid Internship
+    </p>
+
+    <p class="internship-description">
+        Gain hands-on experience with cybersecurity, and protecting company systems.
+    </p>
+
+    <div class="card-buttons">
+        <button type="button" class="save-button">
+            Save Internship
+        </button>
+
+        <a href="#" class="view-button">
+            View Posting
+        </a>
+    </div>
+
+</article>
+
+<p id="no-search-results" hidden> <!--no search results message-->
+    No internships found. Try another search!
+</p>
+
+</div> <!-- End of Browse internships -->
 
     </section><!--groups related stuff-->
 
@@ -151,7 +232,8 @@
 
 </main>
 
-<script src="calendar.js"></script> <!--adding javascript-->
+<script src="calendar.js"></script> <!--adding javascript for calendar-->
+<script src="search.js"></script> <!--adding javascript for search bar-->
 
 </body>
 </html>

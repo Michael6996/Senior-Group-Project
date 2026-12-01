@@ -465,3 +465,129 @@ body.login-page {
     background: transparent;
     color: white;
 }
+
+/*style for add internship form dropdown*/
+
+.add-internship {
+    background-color: #1D1734;
+    border: 2px solid #70429B;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.add-internship summary {
+    color: #E9B9FF;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none; /*removes defult small triangle marker*/
+}
+
+.add-internship summary::-webkit-details-marker {
+    display: none;
+}
+
+.add-internship-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.add-internship-form label {
+    color: #FFF5DB;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.add-internship-form input,
+.add-internship-form select { /*applying same styling to both*/
+    background-color: #29213E;
+    color: white;
+    border: 1px solid #70429B;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.add-internship-form input::placeholder {
+    color: #BCA6D9;
+}
+
+.add-internship-form button {
+    background-color: #A855F7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.add-internship-form button:hover {
+    background-color: #9333EA;
+}
+
+/*notes box when adding internships*/
+
+.add-internship-form textarea {
+    background-color: #29213E;
+    color: white;
+    border: 1px solid #70429B;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical; /*lets users drag bottom of box to make taller*/
+    font-family: Arial, sans-serif;
+}
+
+.add-internship-form textarea::placeholder {
+    color: #BCA6D9;
+}
+
+/*My applications syle - to style the script.js dropdown*/
+
+/*# selects an html ID instead of a class*/
+#saved-internships { /*targets container used to display saved apps*/
+    margin-top: 25px;
+    color: #FFF5DB;
+}
+
+#saved-internships .internship-card {
+    margin-bottom: 20px;
+}
+
+#saved-internships select { /*styles the status dropdown*/
+    background-color: #29213E;
+    color: #FFF5DB;
+    border: 1px solid #A855F7;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#saved-internships select:focus { /*adds visible highlight when selecting in dropdown*/
+    outline: 2px solid #E879F9;
+    outline-offset: 2px;
+}
+
+/*no internships found search resuts message*/
+
+#no-search-results {
+    background-color: #1D1734;
+    color: #D8B4FE;
+    border: 1px dashed #70429B;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: center;
+    font-size: 15px;
+}
