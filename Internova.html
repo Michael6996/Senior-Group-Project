@@ -4,6 +4,7 @@
 
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Internova</title>
 <link rel="stylesheet" href="InternovaCSS.css">
 <!--add border around whole page-->
@@ -22,8 +23,48 @@
            placeholder="Search internships...">
 
     <nav class="nav-links">
-        <a href="#">Alerts</a>
-        <a href="#">Settings</a>
+	
+        <details class="alerts-menu">
+    <summary>Alerts</summary>
+
+    <div class="alerts-dropdown">
+    <h3>Notifications</h3>
+
+    <div id="alerts-list"> <!--groups notif. so javascript can find and update-->
+        <p>Reminder: Software Engineering internship deadline is December 15.</p>
+
+        <p>Reminder: Cybersecurity internship deadline is January 5.</p>
+    </div>
+	<p id="reminders-disabled" hidden>
+    Deadline reminders are turned off.
+</p>
+
+    <button type="button" id="clear-alerts"> <!--identify button to make work and prevent button from acedentialy submitting form-->
+        Clear All
+    </button>
+</div>
+</details>
+		
+        <details class="settings-menu">
+    <summary>Settings</summary>
+
+    <div class="settings-dropdown">
+        <h3>Settings</h3>
+
+        <h4>Notifications</h4>
+
+        <label class="settings-option">
+            <input type="checkbox"
+                   id="deadline-notifications"
+                   checked>
+            Enable Deadline Reminders
+        </label>
+
+        <p class="settings-description">
+            Receive reminders about upcoming internship deadlines.
+        </p>
+    </div>
+</details>
         <a href="Login.html">Login</a>
     </nav>
 
@@ -234,6 +275,9 @@
 
 <script src="calendar.js"></script> <!--adding javascript for calendar-->
 <script src="search.js"></script> <!--adding javascript for search bar-->
+<script src="alerts.js"></script> <!--adding javascript for alerts-->
+<script src="settings.js"></script> <!--adding javascript for settings-->
+
 
 </body>
 </html>

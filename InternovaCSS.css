@@ -591,3 +591,271 @@ body.login-page {
     text-align: center;
     font-size: 15px;
 }
+
+/*style for alerts dropdown*/
+
+.alerts-menu {
+    position: relative;
+}
+
+.alerts-menu summary {
+    color: #E879F9;
+	font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.alerts-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.alerts-menu summary:hover {
+    color: #E879F9;
+}
+
+.alerts-dropdown {
+    position: absolute; /*makes dropdown not push page*/
+    top: 35px;
+    right: 0;
+    width: 280px;
+    max-width: 80vw;
+    background-color: #1D1734;
+    border: 2px solid #70429B;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    z-index: 100; /*dropdown appears in front of dashboard not behind*/
+}
+
+.alerts-dropdown h3 {
+    color: #E9B9FF;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.alerts-dropdown p {
+    color: #FFF5DB;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 12px 0;
+    border-bottom: 1px solid #70429B;
+}
+
+.alerts-dropdown p:last-child {
+    border-bottom: none;
+}
+
+/*style for clear all alerts button*/
+
+#clear-alerts {
+    background-color: #A855F7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#clear-alerts:hover {
+    background-color: #9333EA;
+}
+
+/*style for settings dropdown*/
+
+.settings-menu {
+    position: relative;
+}
+
+.settings-menu summary {
+    color: #E879F9;
+	font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.settings-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.settings-menu summary:hover {
+    color: #E879F9;
+}
+
+.settings-dropdown {
+    position: absolute;
+    top: 35px;
+    right: 0;
+    width: 280px;
+    max-width: 80vw;
+    background-color: #1D1734;
+    border: 2px solid #70429B;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+
+.settings-dropdown h3 {
+    color: #E9B9FF;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.settings-dropdown h4 {
+    color: #FFF5DB;
+    margin-bottom: 15px;
+}
+
+.settings-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFF5DB;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.settings-option input {
+    accent-color: #A855F7;
+    width: 16px;
+    height: 16px;
+}
+
+.settings-description {
+    color: #BCA6D9;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/*navigation for mobile style*/
+
+@media (max-width: 600px) {
+
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .logo {
+        margin: 0 auto;
+    }
+
+    .search-bar {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        flex: none;
+    }
+
+    .nav-links {
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+}
+
+/*fix dashboard on small screens*/
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .left-column,
+    .middle-column,
+    .right-column {
+        min-width: 0;
+    }
+
+}
+
+@media (max-width: 600px) { /*mobile browse and app. tabs size fixed*/
+
+    .tabs {
+        gap: 12px;
+        flex-wrap: wrap; /*if screen becomes too narrow move them to separate lines*/
+    }
+
+    .tabs h2 {
+        font-size: 18px;
+    }
+
+    .browse {
+        padding: 8px 12px;
+    }
+
+}
+
+@media (max-width: 600px) { /*stats reorganized on mobile to small side to side boxes*/
+
+    .application-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 0;
+    }
+
+    .stat-card {
+        padding: 12px 4px;
+    }
+
+    .stat-number {
+        font-size: 26px;
+    }
+
+    .stat-card h3 {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 600px) { /*internship cards on mobile*/
+
+    .card-top { /*moving the summer 2027 tag under title*/
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .internship-tag {
+        align-self: flex-start;
+    }
+
+}
+
+@media (max-width: 600px) { /*fix alerts and settings popups going out of screen for mobile*/
+
+    .nav-links {
+        position: relative;
+        width: 100%;
+    }
+
+    .alerts-menu,
+    .settings-menu {
+        position: static;
+    }
+
+    .alerts-dropdown,
+    .settings-dropdown {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+        z-index: 100;
+    }
+
+}
