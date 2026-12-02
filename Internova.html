@@ -100,8 +100,11 @@
     <!-- MIDDLE: Internships -->
     <section class="middle-column">
         <div class="tabs">
-            <h2 class="browse">Browse</h2>
-            <h2 class="myapplications">My Applications</h2>
+            <h2 class="browse" onclick="showBrowse()"> Browse <!--added onclick - tells browser to run a js function when cicked-->
+			</h2>
+
+			<h2 class="myapplications" onclick="showApplications()"> My Application <!--call Matt's showApplications() function-->
+			</h2>
         </div>
 		<div id="browse-internships">
 		
@@ -111,7 +114,7 @@
 
     <summary>+ Add an Internship</summary>
 
-    <form class="add-internship-form">
+    <form class="add-internship-form" id="add-internship-form"> <!--giving form a unique identifier id="add-internship-form" for connection to Matt's js-->
 
         <label for="company">Company Name</label>
         <input type="text" id="company" name="company"
@@ -166,7 +169,9 @@
     <p class="internship-description">Work alongside a development team to build software, test applications, and gain hands-on experience.</p>
 
     <div class="card-buttons">
-        <button type="button" class="save-button">Save Internship</button><!-- creates clickable button -->
+        <button type="button" class="save-button"
+        onclick="saveInternship('Example Company', 'Software Engineering Intern')"> Save Internship 
+		</button><!-- creates clickable button, the button will call Matt's existing function -->
 
         <a href="#" class="view-button">View Posting</a><!-- link to another page -->
     </div>
@@ -194,9 +199,9 @@
     </p>
 
     <div class="card-buttons">
-        <button type="button" class="save-button">
-            Save Internship
-        </button>
+        <button type="button" class="save-button"
+        onclick="saveInternship('Sample Company', 'Cybersecurity Intern')"> Save Internship 
+		</button> <!--when button clicked tell Matt's existing saveInternship() function to save company&position-->
 
         <a href="#" class="view-button">
             View Posting
@@ -210,6 +215,8 @@
 </p>
 
 </div> <!-- End of Browse internships -->
+
+<div id="saved-internships" style="display: none;"></div> <!--gives Matt's javascipt a place to display saved apps-->
 
     </section><!--groups related stuff-->
 

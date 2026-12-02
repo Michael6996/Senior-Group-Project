@@ -859,3 +859,9 @@ body.login-page {
     }
 
 }
+
+/* makes application tabs clickable*/
+
+.tabs h2 {
+    cursor: pointer;
+}
