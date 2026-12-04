@@ -1,8 +1,9 @@
-
 import os
 import re
 import sqlite3
 import secrets
+from datetime import date
+from urllib.parse import urlparse
 
 from flask import (
     Flask, render_template, jsonify, request,
@@ -167,6 +168,7 @@ def get_internships():
     return jsonify([dict(internship) for internship in internships])
 
 
+
 # add an internship
 @app.route("/api/internships", methods=["POST"])
 def add_internship():
@@ -181,6 +183,9 @@ def add_internship():
     company = data.get("company")
     position = data.get("position")
     status = data.get("status", "Interested")
+    job_url = data.get("job_url", "")
+    deadline = data.get("deadline", "")
+    notes = data.get("notes", "")
 
     if not isinstance(company, str) or not company.strip():
         return jsonify({"error": "Company is required"}), 400
@@ -196,29 +201,62 @@ def add_internship():
     if status not in valid_statuses:
         return jsonify({"error": "Invalid status"}), 400
 
+    # Validate optional fields
+    if not all(isinstance(value, str) for value in
+               [job_url, deadline, notes]):
+        return jsonify({"error": "Invalid optional fields"}), 400
+
+    job_url = job_url.strip()
+    deadline = deadline.strip()
+    notes = notes.strip()
+
+    # Validate job posting link
+    if job_url:
+        try:
+            parsed_url = urlparse(job_url)
+            if parsed_url.scheme not in ("http", "https") or not parsed_url.hostname:
+                return jsonify({"error": "Invalid job posting link"}), 400
+        except ValueError:
+            return jsonify({"error": "Invalid job posting link"}), 400
+
+    # Validate application deadline
+    if deadline:
+        try:
+            deadline = date.fromisoformat(deadline).isoformat()
+        except ValueError:
+            return jsonify({"error": "Invalid deadline"}), 400
+
     connection = get_db_connection()
 
-    cursor = connection.execute(
-        """
-        INSERT INTO internships (user_id, company, position, status)
-        VALUES (?, ?, ?, ?)
-        """,
-        (
-            session["user_id"],
-            company.strip(),
-            position.strip(),
-            status
+    try:
+        cursor = connection.execute(
+            """
+            INSERT INTO internships
+            (user_id, company, position, status, job_url, deadline, notes)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                session["user_id"],
+                company.strip(),
+                position.strip(),
+                status,
+                job_url or None,
+                deadline or None,
+                notes or None
+            )
         )
-    )
 
-    connection.commit()
-    internship_id = cursor.lastrowid
-    connection.close()
+        connection.commit()
+        internship_id = cursor.lastrowid
+
+    finally:
+        connection.close()
 
     return jsonify({
         "message": "Internship added successfully",
         "id": internship_id
     }), 201
+
 
 
 # Update an internship's status

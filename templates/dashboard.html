@@ -4,6 +4,7 @@
 
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Internova</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='InternovaCSS.css') }}">
 <!--add border around whole page-->
@@ -16,20 +17,57 @@
 
     <a href="{{ url_for('dashboard') }}">
     <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Internova">
-    </a>
+</a>
 
     <input type="search" class="search-bar"
            placeholder="Search internships...">
 
     <nav class="nav-links">
-    <span>Welcome, {{ username }}</span>
-    <a href="#">Alerts</a>
-    <a href="#">Settings</a>
+	
+        <details class="alerts-menu">
+    <summary>Alerts</summary>
 
-    <form action="{{ url_for('logout') }}" method="POST">
-        <button type="submit" class="logout-button">Logout</button>
-    </form>
-</nav>
+    <div class="alerts-dropdown">
+    <h3>Notifications</h3>
+
+    <div id="alerts-list"></div>
+
+<p id="reminders-disabled" hidden>
+    Deadline reminders are turned off.
+</p>
+
+    <button type="button" id="clear-alerts"> <!--identify button to make work and prevent button from acedentialy submitting form-->
+        Clear All
+    </button>
+</div>
+</details>
+		
+        <details class="settings-menu">
+    <summary>Settings</summary>
+
+    <div class="settings-dropdown">
+        <h3>Settings</h3>
+
+        <h4>Notifications</h4>
+
+        <label class="settings-option">
+            <input type="checkbox"
+                   id="deadline-notifications"
+                   checked>
+            Enable Deadline Reminders
+        </label>
+
+        <p class="settings-description">
+            Receive reminders about upcoming internship deadlines.
+        </p>
+    </div>
+</details>
+        <span>{{ username }}</span>
+
+<form action="{{ url_for('logout') }}" method="POST">
+    <button type="submit">Logout</button>
+</form>
+    </nav>
 
 </header>
 
@@ -63,18 +101,60 @@
     <!-- MIDDLE: Internships -->
     <section class="middle-column">
         <div class="tabs">
-    <h2 class="browse" onclick="showBrowse()" style="cursor: pointer;">
-        Browse
-    </h2>
+            <h2 class="browse" onclick="showBrowse()"> Browse <!--added onclick - tells browser to run a js function when cicked-->
+			</h2>
 
-    <h2 class="myapplications" onclick="showApplications()" style="cursor: pointer;">
-        My Applications
-    </h2>
-</div>
+			<h2 class="myapplications" onclick="showApplications()"> My Applications <!--call Matt's showApplications() function-->
+			</h2>
+        </div>
+		<div id="browse-internships">
+		
+		<!--Added an add internhip form-->
+		
+		<details class="add-internship"> <!--details and summary work together to create section that opens/closes-->
+
+    <summary>+ Add an Internship</summary>
+
+    <form class="add-internship-form" id="add-internship-form"> <!--giving form a unique identifier id="add-internship-form" for connection to Matt's js-->
+
+        <label for="company">Company Name</label>
+        <input type="text" id="company" name="company"
+               placeholder="Enter company name" required>
+
+        <label for="position">Position</label>
+        <input type="text" id="position" name="position"
+               placeholder="Enter internship title" required>
+
+        <label for="job-url">Job Posting Link</label>
+        <input type="url" id="job-url" name="job_url"
+               placeholder="https://..."> <!--field is intended for a web address-->
+			   
+		<label for="deadline">Application Deadline</label>
+		<input type="date" id="deadline" name="deadline">
+
+        <label for="status">Application Status</label>
+        <select id="status" name="status"> <!--dropdown menu-->
+            <option value="Interested">Interested</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+		
+		<label for="notes">Notes</label>
+		<textarea id="notes" name="notes"
+          rows="4"
+          placeholder="Add any notes or reminders..."></textarea> <!--larger box users can type multiple lines unlike input-->
+
+        <button type="submit">Save Internship</button>
+
+    </form>
+
+</details>
 		
 		<!-- Internship cards go here -->
 		
-		<article class="internship-card" id="browse-internships">
+		<article class="internship-card"> <!-- Groups a complete internship posting -->
 
     <div class="card-top">
         <div>
@@ -90,22 +170,62 @@
     <p class="internship-description">Work alongside a development team to build software, test applications, and gain hands-on experience.</p>
 
     <div class="card-buttons">
-<button type="button" class="save-button"
-        onclick="saveInternship('Example Company', 'Software Engineering Intern')">
-    Save Internship
-</button>
+        <button type="button" class="save-button"
+        onclick="saveInternship('Example Company', 'Software Engineering Intern')"> Save Internship 
+		</button><!-- creates clickable button, the button will call Matt's existing function -->
+
         <a href="#" class="view-button">View Posting</a><!-- link to another page -->
     </div>
 
 </article>
 
-		<div id="saved-internships" style="display: none;"></div>
+<!--2nd Internship Card-->
+<article class="internship-card">
+
+    <div class="card-top">
+        <div>
+            <h3>Cybersecurity Intern</h3>
+            <p class="company">Sample Company</p>
+        </div>
+
+        <span class="internship-tag">Summer 2027</span>
+    </div>
+
+    <p class="internship-details">
+        Hybrid | Paid Internship
+    </p>
+
+    <p class="internship-description">
+        Gain hands-on experience with cybersecurity, and protecting company systems.
+    </p>
+
+    <div class="card-buttons">
+        <button type="button" class="save-button"
+        onclick="saveInternship('Sample Company', 'Cybersecurity Intern')"> Save Internship 
+		</button> <!--when button clicked tell Matt's existing saveInternship() function to save company&position-->
+
+        <a href="#" class="view-button">
+            View Posting
+        </a>
+    </div>
+
+</article>
+
+<p id="no-search-results" hidden> <!--no search results message-->
+    No internships found. Try another search!
+</p>
+
+</div> <!-- End of Browse internships -->
+
+<div id="saved-internships" style="display: none;"></div> <!--gives Matt's javascipt a place to display saved apps-->
 
     </section><!--groups related stuff-->
 
     <!-- RIGHT: Deadlines and Calendar -->
     <aside class="right-column">
         <h2 class="deadlines">Upcoming Deadlines</h2>
+        <div class="deadline-list"></div>
+
 
         <!-- Calendar will go here -->
 
@@ -127,9 +247,18 @@
 
 <div class="calendar">
 
-    <h3>December 2026</h3>
+    <div class="calendar-header"><!--groups the month titles and arrows-->
+    <button type="button" id="prev-month">&#10094;</button><!--prevents button from accidentally submitting a form-->
+	
+	<!--id="prev-month">&#10094; gives left button unique identifier for javascript-->
+	<!--#10094 and #10095 are the arrow symbols-->
 
-    <div class="calendar-grid">
+    <h3 id="calendar-month">December 2026</h3>
+
+    <button type="button" id="next-month">&#10095;<!--right button--></button>
+</div>
+
+    <div class="calendar-grid" id="calendar-grid">
 
         <!-- Days of week -->
         <span class="weekday">Sun</span>
@@ -140,42 +269,9 @@
         <span class="weekday">Fri</span>
         <span class="weekday">Sat</span>
 
-        <!-- Blank spaces bfr December 1 to keep the dates aligned-->
-        <span></span>
-        <span></span>
 
-        <!-- Calendar dates -->
-        <span>1</span>
-        <span>2</span>
-        <span>3</span><!--container used to hold text/inline content-->
-        <span>4</span><!--using span for this b/c helps easily style every date using CSS-->
-        <span>5</span>
-        <span>6</span>
-        <span>7</span>
-        <span>8</span>
-        <span>9</span>
-        <span>10</span>
-        <span>11</span>
-        <span>12</span>
-        <span>13</span>
-        <span>14</span>
-        <span class="deadline-date">15</span><!--gave this one a special class as it is the example deadline we chose-->
-        <span>16</span>
-        <span>17</span>
-        <span>18</span>
-        <span>19</span>
-        <span>20</span>
-        <span>21</span>
-        <span>22</span>
-        <span>23</span>
-        <span>24</span>
-        <span>25</span>
-        <span>26</span>
-        <span>27</span>
-        <span>28</span>
-        <span>29</span>
-        <span>30</span>
-        <span>31</span>
+        <!-- removed manually written dates-->
+
 
     </div>
 
@@ -188,6 +284,11 @@
 </main>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='calendar.js') }}"></script>
+<script src="{{ url_for('static', filename='search.js') }}"></script>
+<script src="{{ url_for('static', filename='alerts.js') }}"></script>
+<script src="{{ url_for('static', filename='settings.js') }}"></script>
+
 
 </body>
 </html>

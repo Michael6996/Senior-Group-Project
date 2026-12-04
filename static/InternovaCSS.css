@@ -315,3 +315,553 @@ body {
     border-radius: 50%;
     margin-right: 5px;
 }
+
+/*style for calendar arrows*/
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.calendar-header button {
+    background-color: #38265A;
+    color: #FFF5DB;
+    border: 1px solid #70429B;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;/*changes cursor to pointer finger when hover over an arrow*/
+}
+
+.calendar-header button:hover {/*changes backround to lighter purple when hover over buton*/
+    background-color: #A855F7;
+}
+
+/* style for login*/
+
+body.login-page {
+    display: flex;
+    justify-content: center; /*centering entire login page*/
+    align-items: center;
+}
+
+.login-container {
+    background-color: #1D1734;
+    border: 2px solid #70429B;
+    border-radius: 20px;
+    padding: 35px;
+    width: 350px;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.login-logo {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+}
+
+.login-container h1 {
+    color: #FFF5DB;
+    margin-bottom: 10px;
+}
+
+.login-subtitle {
+    color: #C3A7E7;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+}
+
+.login-form label {
+    color: #FFF5DB;
+    font-size: 14px;
+}
+
+.login-form input { /*styles only input fields inside the form*/
+    padding: 12px;
+    border: 1px solid #70429B;
+    border-radius: 8px;
+    background-color: #29213E;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.login-form button {
+    background-color: #A855F7;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-form button:hover {
+    background-color: #9333EA;
+}
+
+.signup-text {
+    color: #C3A7E7;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.signup-text a {
+    color: #E879F9;
+}
+
+.password-hint {
+    color: #C3A7E7;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+
+/*Position show password button*/
+
+.password-field {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.password-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 75px;
+    margin-bottom: 0;
+}
+
+.login-form .password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: #E879F9;
+    border: none;
+    padding: 5px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.login-form .password-toggle:hover {
+    background: transparent;
+    color: white;
+}
+
+/*style for add internship form dropdown*/
+
+.add-internship {
+    background-color: #1D1734;
+    border: 2px solid #70429B;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.add-internship summary {
+    color: #E9B9FF;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none; /*removes defult small triangle marker*/
+}
+
+.add-internship summary::-webkit-details-marker {
+    display: none;
+}
+
+.add-internship-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.add-internship-form label {
+    color: #FFF5DB;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.add-internship-form input,
+.add-internship-form select { /*applying same styling to both*/
+    background-color: #29213E;
+    color: white;
+    border: 1px solid #70429B;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.add-internship-form input::placeholder {
+    color: #BCA6D9;
+}
+
+.add-internship-form button {
+    background-color: #A855F7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.add-internship-form button:hover {
+    background-color: #9333EA;
+}
+
+/*notes box when adding internships*/
+
+.add-internship-form textarea {
+    background-color: #29213E;
+    color: white;
+    border: 1px solid #70429B;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical; /*lets users drag bottom of box to make taller*/
+    font-family: Arial, sans-serif;
+}
+
+.add-internship-form textarea::placeholder {
+    color: #BCA6D9;
+}
+
+/*My applications syle - to style the script.js dropdown*/
+
+/*# selects an html ID instead of a class*/
+#saved-internships { /*targets container used to display saved apps*/
+    margin-top: 25px;
+    color: #FFF5DB;
+}
+
+#saved-internships .internship-card {
+    margin-bottom: 20px;
+}
+
+#saved-internships select { /*styles the status dropdown*/
+    background-color: #29213E;
+    color: #FFF5DB;
+    border: 1px solid #A855F7;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#saved-internships select:focus { /*adds visible highlight when selecting in dropdown*/
+    outline: 2px solid #E879F9;
+    outline-offset: 2px;
+}
+
+/*no internships found search resuts message*/
+
+#no-search-results {
+    background-color: #1D1734;
+    color: #D8B4FE;
+    border: 1px dashed #70429B;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/*style for alerts dropdown*/
+
+.alerts-menu {
+    position: relative;
+}
+
+.alerts-menu summary {
+    color: #E879F9;
+	font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.alerts-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.alerts-menu summary:hover {
+    color: #E879F9;
+}
+
+.alerts-dropdown {
+    position: absolute; /*makes dropdown not push page*/
+    top: 35px;
+    right: 0;
+    width: 280px;
+    max-width: 80vw;
+    background-color: #1D1734;
+    border: 2px solid #70429B;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    z-index: 100; /*dropdown appears in front of dashboard not behind*/
+}
+
+.alerts-dropdown h3 {
+    color: #E9B9FF;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.alerts-dropdown p {
+    color: #FFF5DB;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 12px 0;
+    border-bottom: 1px solid #70429B;
+}
+
+.alerts-dropdown p:last-child {
+    border-bottom: none;
+}
+
+/*style for clear all alerts button*/
+
+#clear-alerts {
+    background-color: #A855F7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#clear-alerts:hover {
+    background-color: #9333EA;
+}
+
+/*style for settings dropdown*/
+
+.settings-menu {
+    position: relative;
+}
+
+.settings-menu summary {
+    color: #E879F9;
+	font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.settings-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.settings-menu summary:hover {
+    color: #E879F9;
+}
+
+.settings-dropdown {
+    position: absolute;
+    top: 35px;
+    right: 0;
+    width: 280px;
+    max-width: 80vw;
+    background-color: #1D1734;
+    border: 2px solid #70429B;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+
+.settings-dropdown h3 {
+    color: #E9B9FF;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.settings-dropdown h4 {
+    color: #FFF5DB;
+    margin-bottom: 15px;
+}
+
+.settings-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFF5DB;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.settings-option input {
+    accent-color: #A855F7;
+    width: 16px;
+    height: 16px;
+}
+
+.settings-description {
+    color: #BCA6D9;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/*navigation for mobile style*/
+
+@media (max-width: 600px) {
+
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .logo {
+        margin: 0 auto;
+    }
+
+    .search-bar {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        flex: none;
+    }
+
+    .nav-links {
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+}
+
+/*fix dashboard on small screens*/
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .left-column,
+    .middle-column,
+    .right-column {
+        min-width: 0;
+    }
+
+}
+
+@media (max-width: 600px) { /*mobile browse and app. tabs size fixed*/
+
+    .tabs {
+        gap: 12px;
+        flex-wrap: wrap; /*if screen becomes too narrow move them to separate lines*/
+    }
+
+    .tabs h2 {
+        font-size: 18px;
+    }
+
+    .browse {
+        padding: 8px 12px;
+    }
+
+}
+
+@media (max-width: 600px) { /*stats reorganized on mobile to small side to side boxes*/
+
+    .application-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 0;
+    }
+
+    .stat-card {
+        padding: 12px 4px;
+    }
+
+    .stat-number {
+        font-size: 26px;
+    }
+
+    .stat-card h3 {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 600px) { /*internship cards on mobile*/
+
+    .card-top { /*moving the summer 2027 tag under title*/
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .internship-tag {
+        align-self: flex-start;
+    }
+
+}
+
+@media (max-width: 600px) { /*fix alerts and settings popups going out of screen for mobile*/
+
+    .nav-links {
+        position: relative;
+        width: 100%;
+    }
+
+    .alerts-menu,
+    .settings-menu {
+        position: static;
+    }
+
+    .alerts-dropdown,
+    .settings-dropdown {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+        z-index: 100;
+    }
+
+}
+
+/* makes application tabs clickable*/
+
+.tabs h2 {
+    cursor: pointer;
+}
